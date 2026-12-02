@@ -112,13 +112,6 @@ form button {
     text-align: center;
 }
 
-.hero .success-message {
-    color: #16a34a;
-    font-size: 14px;
-    margin-bottom: 12px;
-    text-align: center;
-}
-
 .error-message {
     color: red;
     font-size: 14px;
@@ -246,7 +239,6 @@ form button {
 
 .hero .submission-url {
     overflow-wrap: anywhere;
-    word-break: break-word;
     background-color: #182640;
     color: #ffffff;
     padding: 12px;
@@ -432,4 +424,36 @@ form button {
 
 .copy-tracking-button:hover {
     background-color: #101b30;
+}
+
+.tracking-page {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.tracking-page .ticket-card {
+    margin-top: 30px;
+}
+
+/* Update ticket status button */
+.ticket-details button[type="submit"]:not(.delete-ticket-button) {
+    background-color: #182640;
+    color: white;
+    border: 1px solid #182640;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: auto
+}
+
+.ticket-details button[type="submit"]:not(.delete-ticket-button):hover {
+    background-color: #263b5c;
+}
+
+.ticket-details form select {
+    display: block;
+    margin-bottom: 12px;
 }

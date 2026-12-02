@@ -69,21 +69,24 @@
     oninput="searchTickets()"
     >
 
-    <div class="ticket-filters">
-        <button type="button" onclick="filterTickets('All')">All</button>
-        <button type="button" onclick="filterTickets('Open')">Open</button>
-        <button type="button" onclick="filterTickets('In Progress')">In Progress</button>
-        <button type="button" onclick="filterTickets('Resolved')">Resolved</button>
-    </div>
-
-    {% if tickets %}
+   {% if tickets %}
         <div id="ticket-list">
+            <div class="ticket-sorting">
+                <label for="ticket-sort">Sort by:</label>
 
+                <select id="ticket-sort">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+            </div>
             {% for ticket in tickets %}
-                
-            <div class="ticket-card" data-status="{{ ticket.status }}">
 
-                <div class="ticket-card-header">
+                 <div
+                    class="ticket-card"
+                    data-status="{{ ticket.status }}"
+                    data-created-at="{{ ticket.created_at }}">
+
+                    <div class="ticket-card-header">
                     <h3>{{ ticket.subject }}</h3>
 
                     <p><strong>Status:</strong> {{ ticket.status }}</p>
@@ -99,6 +102,8 @@
 
                 <div id="ticket-details-{{ ticket.id }}" class="ticket-details" hidden>
 
+
+                <p><strong>Submitted:</strong> {{ ticket.created_at }}</p>
                 <p><strong>Question:</strong></p>
                 <p>{{ ticket.message }}</p>
 
@@ -217,5 +222,7 @@
             });
     }
 </script>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 
 {% endblock %}

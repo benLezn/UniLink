@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, redirect, session, url_for
 import json, os, re, secrets
 from werkzeug.security import generate_password_hash, check_password_hash
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -251,6 +252,7 @@ def submit_ticket(organization_slug):
         new_ticket = {
             "id": max((ticket["id"] for ticket in tickets), default=0) + 1,
             "tracking_token": tracking_token,
+            "created_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "organization_email": selected_organization["email"],
             "organization": selected_organization["organization"],
             "subject": subject,
@@ -282,7 +284,6 @@ def submit_ticket(organization_slug):
         organization=selected_organization
     )
 
-
 # Student ticket tracking page
 @app.route("/track/<tracking_token>")
 def track_ticket(tracking_token):
@@ -302,7 +303,6 @@ def track_ticket(tracking_token):
 
     # Show the 404 page if the token is invalid
     return render_template("404.html"), 404
-
 
 # Login page
 @app.route("/login", methods=["GET", "POST"])
@@ -433,7 +433,6 @@ def update_ticket(ticket_id):
 
     # Return to the dashboard
     return redirect(url_for("dashboard"))
-
 
 # Delete a submitted ticket
 @app.route("/delete-ticket/<int:ticket_id>", methods=["POST"])

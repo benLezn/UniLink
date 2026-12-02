@@ -3,7 +3,7 @@
 
 {% block content %}
 
-<section class="hero">
+<section class="tracking-page">
 
     <h1>Track Your Question</h1>
 
@@ -24,9 +24,15 @@
             </span>
         </p>
 
-        <p><strong>Question:</strong></p>
+        {% if ticket.status == "Open" %}
+            <p>Your question has been received and is waiting for review.</p>
 
-        <p>{{ ticket.message }}</p>
+        {% elif ticket.status == "In Progress" %}
+            <p>Your question is currently being reviewed by the organization.</p>
+
+        {% elif ticket.status == "Resolved" %}
+            <p>Your question has been marked as resolved by the organization.</p>
+        {% endif %}
 
     </div>
 
