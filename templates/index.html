@@ -1,41 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
 
-    <title>UniLink - Student Organization Helpdesk</title>
+{% block title %}UniLink - Student Organization Helpdesk{% endblock %}
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
+{% block content %}
 
-<body>
+    <section class="hero">
 
-    <header>
-        <h2>UniLink</h2>
+        <h1>Connecting Students with Their Organizations.</h1>
 
-        <nav>
-            <a href="/">Home</a>
-            <a href="/login">Login</a>
-            <a href="/register">Get Started</a>
-        </nav>
-    </header>
+        <p>
+            A simpler way for student organizations to receive,
+            manage, and respond to student questions.
+        </p>
 
-    <main>
-        <section class="hero">
+        <a href="/register" class="button">Get Started</a>
 
-            <h1>Connecting Students with Their Organizations.</h1>
+    </section>
 
-            <p>
-                A simpler way for student organizations to receive,
-                manage, and respond to student questions.
-            </p>
-
-            <a href="/register" class="button">Get Started</a>
-
-        </section>
-    </main>
-
-</body>
-</html>
+{% endblock %}

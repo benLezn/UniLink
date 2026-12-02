@@ -26,6 +26,10 @@ header h2 {
     font-size: 28px;
 }
 
+.logo {
+    text-decoration: none;
+}
+
 nav a {
     color: white;
     text-decoration: none;
@@ -103,7 +107,14 @@ form button {
 
 .hero .error-message {
     color: #dc2626;
-    font-size: 13px;
+    font-size: 14px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.hero .success-message {
+    color: #16a34a;
+    font-size: 14px;
     margin-bottom: 12px;
     text-align: center;
 }
@@ -112,6 +123,13 @@ form button {
     color: red;
     font-size: 14px;
     margin-bottom: 15px;
+    text-align: center;
+}
+
+.success-message {
+    color: #16a34a;
+    font-size: 14px;
+    margin-bottom: 12px;
     text-align: center;
 }
 
@@ -148,4 +166,6 @@ form button {
     object-fit: contain;
 }
 
-
+[hidden] {
+    display: none !important;
+}

@@ -1,1 +1,17 @@
-[]
+[
+    {
+        "organization": "Admin",
+        "email": "admin@admin.com",
+        "password": "scrypt:32768:8:1$g4gQkiCcKAfIaRY2$fa47ca5de275cf5a672860556c57feda5271b1f314014d56536c3eec958e386e9cadfa2b6880d21c2db58a1cdb97f4c0567cd47c0f87a8fc8d3b7a6a580c38ac"
+    },
+    {
+        "organization": "a@a",
+        "email": "a@a",
+        "password": "scrypt:32768:8:1$XyqvCIK3zNoHxsNm$4cd6c5dec6489a2552656064395979d65105498ee48894514541a685e285e713a7a872649c89ab9af254c24a72fbd88265e3a68dda4e1048dd2619ba2e6164e1"
+    },
+    {
+        "organization": "test2",
+        "email": "test2@a",
+        "password": "scrypt:32768:8:1$beYGuD5jMfM0z17I$d6a7c9cb68adce22de13d61077849dd645c72a0a68f26c3e3854c54dfa3fb52ff7ee4457868a6c6a6b29fada168c04473ef95a19955b417f74849392fe838a4f"
+    }
+]

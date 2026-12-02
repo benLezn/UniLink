@@ -1,83 +1,71 @@
 
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}Register - UniLink{% endblock %}
 
-    <title>Register - UniLink</title>
+{% block content %}
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
+    <section class="hero">
 
-<body>
+        <h1>Create an Organization Account</h1>
 
-    <header>
-        <h2>UniLink</h2>
+        <p>
+            Register your organization to start managing
+            student questions with UniLink.
+        </p>
 
-        <nav>
-            <a href="/">Home</a>
-            <a href="/login">Login</a>
-        </nav>
-    </header>
+        <form action="/register" method="POST" id="register-form">
 
-    <main>
-        <section class="hero">
+            <label for="organization">Organization Name</label>
+            <input type="text" id="organization" name="organization" required>
 
-            <h1>Create an Organization Account</h1>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
 
-           
+            <label for="password">Password</label>
 
-            <p>
-                Register your organization to start managing
-                student questions with UniLink.
+            <div class="password-field">
+                <input type="password" id="password" name="password" required>
+
+                <button type="button" class="toggle-password" data-target="password">
+                    <img
+                        src="{{ url_for('static', filename='images/visibility-off.png') }}"
+                        data-show="{{ url_for('static', filename='images/visibility-on.png') }}"
+                        data-hide="{{ url_for('static', filename='images/visibility-off.png') }}"
+                        alt="Show password">
+                </button>
+            </div>
+
+            <label for="confirm_password">Confirm Password</label>
+
+            <div class="password-field">
+                <input type="password" id="confirm_password" name="confirm_password" required>
+
+                <button type="button" class="toggle-password" data-target="confirm_password">
+                    <img
+                        src="{{ url_for('static', filename='images/visibility-off.png') }}"
+                        data-show="{{ url_for('static', filename='images/visibility-on.png') }}"
+                        data-hide="{{ url_for('static', filename='images/visibility-off.png') }}"
+                        alt="Show password">
+                </button>
+            </div>
+
+            <p id="error-message" class="error-message" {% if not message %}hidden{% endif %}>
+                {{ message or "" }}
             </p>
 
-            <form action="/register" method="POST" id="register-form">
+            <p class="success-message" {% if not success %}hidden{% endif %}>
+                {{ success or "" }}
+            </p>
 
-                <label for="organization">Organization Name</label>
-                <input type="text" id="organization" name="organization" required>
+            <button type="submit" class="button">Create Account</button>
 
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" required>
+        </form>
 
-                <label for="password">Password</label>
-                <div class="password-field">
-                    <input type="password" id="password" name="password" required>
-                    <button type="button" class="toggle-password" data-target="password">
-                        <img
-                            src="{{ url_for('static', filename='images/visibility-off.png') }}"
-                            data-show="{{ url_for('static', filename='images/visibility-on.png') }}"
-                            data-hide="{{ url_for('static', filename='images/visibility-off.png') }}"
-                            alt="Show password">
-                    </button>
-                </div>
+    </section>
 
-                <label for="confirm_password">Confirm Password</label>
-                <div class="password-field">
-                    <input type="password" id="confirm_password" name="confirm_password" required>
-                    <button type="button" class="toggle-password" data-target="confirm_password">
-                        <img
-                            src="{{ url_for('static', filename='images/visibility-off.png') }}"
-                            data-show="{{ url_for('static', filename='images/visibility-on.png') }}"
-                            data-hide="{{ url_for('static', filename='images/visibility-off.png') }}"
-                            alt="Show password">
-                    </button>
-                </div>
+{% endblock %}
 
-                <p id="error-message" class="error-message" {% if not message %}hidden{% endif %}>
-                     {{ message or "" }}
-                </p>
-
-                <button type="submit" class="button">Create Account</button>
-
-            </form>
-
-        </section>
-    </main>
-
+{% block scripts %}
     <script src="{{ url_for('static', filename='js/register.js') }}"></script>
-
-</body>
-</html>
+{% endblock %}
