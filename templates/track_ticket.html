@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>Track Your Question</h1>
+
+    <p>Here is the current status of your submitted question.</p>
+
+    <div class="ticket-card">
+
+        <h2>{{ ticket.subject }}</h2>
+
+        <p><strong>Organization:</strong> {{ ticket.organization }}</p>
+
+        <p><strong>Ticket Number:</strong> #{{ ticket.id }}</p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="status-badge status-{{ ticket.status | lower | replace(' ', '-') }}">
+                {{ ticket.status }}
+            </span>
+        </p>
+
+        <p><strong>Question:</strong></p>
+
+        <p>{{ ticket.message }}</p>
+
+    </div>
+
+</section>
+
+{% endblock %}

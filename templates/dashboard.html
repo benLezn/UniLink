@@ -9,19 +9,213 @@
     <h1>Welcome, {{ organization }}!</h1>
     <p>Here you can view and manage questions submitted to your organization.</p>
 
+    
+    
+    <div class="submission-link-section">
+
+        <h2>Your Submission Link</h2>
+
+        <p>Share this link so students can submit questions to your organization.</p>
+
+        <p id="submission-url" class="submission-url">
+            {{ submission_url }}
+        </p>
+
+        <div class="submission-link-buttons">
+
+            <button type="button" onclick="copySubmissionLink()">
+                Copy
+            </button>
+
+            <a href="{{ submission_url }}" target="_blank" class="submission-open-button">
+                Open
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="ticket-summary">
+
+        <div class="summary-card">
+            <h3>{{ total_tickets }}</h3>
+            <p>Total Questions</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>{{ open_tickets }}</h3>
+            <p>Open</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>{{ in_progress_tickets }}</h3>
+            <p>In Progress</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>{{ resolved_tickets }}</h3>
+            <p>Resolved</p>
+        </div>
+
+    </div>
+
     <h2>Submitted Questions</h2>
 
+    <input
+    type="search"
+    id="ticket-search"
+    class="ticket-search"
+    placeholder="Search tickets..."
+    oninput="searchTickets()"
+    >
+
+    <div class="ticket-filters">
+        <button type="button" onclick="filterTickets('All')">All</button>
+        <button type="button" onclick="filterTickets('Open')">Open</button>
+        <button type="button" onclick="filterTickets('In Progress')">In Progress</button>
+        <button type="button" onclick="filterTickets('Resolved')">Resolved</button>
+    </div>
+
     {% if tickets %}
-        {% for ticket in tickets %}
-            <div class="ticket-card">
-                <h3>{{ ticket.subject }}</h3>
+        <div id="ticket-list">
+
+            {% for ticket in tickets %}
+                
+            <div class="ticket-card" data-status="{{ ticket.status }}">
+
+                <div class="ticket-card-header">
+                    <h3>{{ ticket.subject }}</h3>
+
+                    <p><strong>Status:</strong> {{ ticket.status }}</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="ticket-details-button"
+                    data-ticket-id="{{ ticket.id }}"
+                    onclick="toggleTicketDetails(this.dataset.ticketId)">
+                    View Details
+                </button>
+
+                <div id="ticket-details-{{ ticket.id }}" class="ticket-details" hidden>
+
+                <p><strong>Question:</strong></p>
                 <p>{{ ticket.message }}</p>
-                <p><strong>Status:</strong> {{ ticket.status }}</p>
+
+                <p><strong>Preferred Response Method:</strong> {{ ticket.contact_method | upper }}</p>
+
+                <p>
+                    <strong>Contact Information:</strong>
+                    {{ ticket.contact }}
+                </p>
+
+                    <form method="POST" action="{{ url_for('update_ticket', ticket_id=ticket.id) }}">
+
+                        <label for="status-{{ ticket.id }}">Update Status</label>
+
+                        <select id="status-{{ ticket.id }}" name="status">
+                            <option value="Open" {% if ticket.status == "Open" %}selected{% endif %}>Open</option>
+                            <option value="In Progress" {% if ticket.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                            <option value="Resolved" {% if ticket.status == "Resolved" %}selected{% endif %}>Resolved</option>
+                        </select>
+
+                        <button type="submit">Update Status</button>
+
+                    </form>
+
+
+                    <form method="POST" action="{{ url_for('delete_ticket', ticket_id=ticket.id) }}"
+                        onsubmit="return confirm('Are you sure you want to delete this question?');">
+
+                        <button type="submit" class="delete-ticket-button">
+                            Delete Question
+                        </button>
+
+                    </form>
+
+
+                </div>
+
             </div>
-        {% endfor %}
+
+            {% endfor %}
+
+        </div>
     {% else %}
         <p>You don't have any submitted questions yet.</p>
     {% endif %}
 
+    <script>
+        let currentStatusFilter = "All";
+
+        // Filter tickets by status
+        function filterTickets(status) {
+
+            currentStatusFilter = status;
+
+            searchTickets();
+        }
+
+        // Search tickets and apply the selected status filter
+        function searchTickets() {
+
+            const searchValue = document.getElementById("ticket-search").value.toLowerCase();
+
+            const tickets = document.querySelectorAll(".ticket-card");
+
+            tickets.forEach(function(ticket) {
+
+                const ticketText = ticket.textContent.toLowerCase();
+                const ticketStatus = ticket.dataset.status;
+
+                const matchesSearch = ticketText.includes(searchValue);
+
+                const matchesStatus =
+                    currentStatusFilter === "All" ||
+                    ticketStatus === currentStatusFilter;
+
+                if (matchesSearch && matchesStatus) {
+                    ticket.style.display = "block";
+                } else {
+                    ticket.style.display = "none";
+                }
+
+            });
+        }
+
+        function toggleTicketDetails(ticketId) {
+
+            const details = document.getElementById("ticket-details-" + ticketId);
+
+            const button = details.previousElementSibling;
+
+            if (details.hidden) {
+                details.hidden = false;
+                button.textContent = "Hide Details";
+            } else {
+                details.hidden = true;
+                button.textContent = "View Details";
+            }
+        }
+
+    </script>
+
+
 </section>
+
+<script>
+    function copySubmissionLink() {
+
+        const link = document.getElementById("submission-url");
+
+        navigator.clipboard.writeText(link.textContent.trim())
+            .then(function() {
+                alert("Submission link copied!");
+            })
+            .catch(function() {
+                alert("Unable to copy the link.");
+            });
+    }
+</script>
+
 {% endblock %}

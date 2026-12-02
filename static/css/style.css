@@ -233,3 +233,203 @@ form button {
     width: auto;
     margin: 0;
 }
+.response-method-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.response-method-fieldset legend {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.hero .submission-url {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    background-color: #182640;
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 6px;
+    max-width: 650px;
+    margin: 15px auto;
+}
+
+.submission-link-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.submission-link-buttons button,
+.submission-open-button {
+    background-color: #182640;
+    color: white;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.submission-link-buttons button:hover,
+.submission-open-button:hover {
+    background-color: #101b30;
+}
+
+.submission-link-section {
+    margin-bottom: 60px;
+}
+
+.ticket-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 650px;
+    margin: 15px auto;
+    text-align: left;
+}
+
+.ticket-card-header {
+    margin-bottom: 15px;
+}
+
+.ticket-card-header h3 {
+    margin-bottom: 10px;
+}
+
+.ticket-card-header p {
+    margin: 0;
+}
+
+.ticket-details-button {
+    background-color: #182640;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.ticket-details-button:hover {
+    background-color: #101b30;
+}
+
+.ticket-details {
+    margin-top: 20px;
+}
+
+.ticket-details p {
+    overflow-wrap: anywhere;
+}
+
+.ticket-search {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    padding: 12px;
+    margin: 20px auto;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.ticket-summary {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.summary-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    width: 190px;
+}
+
+.summary-card h3 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.summary-card p {
+    margin: 0;
+    font-size: 15px;
+}
+
+
+.delete-ticket-button {
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.delete-ticket-button:hover {
+    background-color: #962d22;
+}
+
+.submission-url a {
+    color: white;
+    text-decoration: underline;
+}
+
+.submission-url a:hover {
+    color: #e3aa35;
+}
+
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.status-open {
+    background-color: #fce4e4;
+    color: #c0392b;
+}
+
+.status-in-progress {
+    background-color: #fff0d5;
+    color: #b7791f;
+}
+
+.status-resolved {
+    background-color: #dff5e5;
+    color: #218838;
+}
+
+
+.copy-tracking-button {
+    background-color: #182640;
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.copy-tracking-button:hover {
+    background-color: #101b30;
+}

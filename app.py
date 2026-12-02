@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, session, url_for
-import json, os, re
+import json, os, re, secrets
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
@@ -243,10 +243,14 @@ def submit_ticket(organization_slug):
 
         # Read existing tickets
         tickets = read_tickets()
+        
+        # Generate a unique tracking token
+        tracking_token = secrets.token_urlsafe(32)
 
         # Create the new ticket
         new_ticket = {
-            "id": len(tickets) + 1,
+            "id": max((ticket["id"] for ticket in tickets), default=0) + 1,
+            "tracking_token": tracking_token,
             "organization_email": selected_organization["email"],
             "organization": selected_organization["organization"],
             "subject": subject,
@@ -256,6 +260,7 @@ def submit_ticket(organization_slug):
             "contact": contact,
         }
 
+
         # Add and save the ticket
         tickets.append(new_ticket)
         save_tickets(tickets)
@@ -263,13 +268,41 @@ def submit_ticket(organization_slug):
         return render_template(
             "submit_ticket.html",
             organization=selected_organization,
-            success="Your question was submitted successfully!"
+            success="Your question was submitted successfully!",
+            ticket_id=new_ticket["id"],
+            tracking_url=url_for(
+                "track_ticket",
+                tracking_token=tracking_token,
+                _external=True
+            )
         )
 
     return render_template(
         "submit_ticket.html",
         organization=selected_organization
     )
+
+
+# Student ticket tracking page
+@app.route("/track/<tracking_token>")
+def track_ticket(tracking_token):
+
+    # Read all tickets
+    tickets = read_tickets()
+
+    # Find the ticket using its tracking token
+    for ticket in tickets:
+
+        if ticket.get("tracking_token") == tracking_token:
+
+            return render_template(
+                "track_ticket.html",
+                ticket=ticket
+            )
+
+    # Show the 404 page if the token is invalid
+    return render_template("404.html"), 404
+
 
 # Login page
 @app.route("/login", methods=["GET", "POST"])
@@ -342,13 +375,97 @@ def dashboard():
             return render_template(
                 "dashboard.html",
                 organization=user["organization"],
-                tickets=organization_tickets
+                tickets=organization_tickets,
+                submission_url=url_for(
+                    "submit_ticket",
+                    organization_slug=user["slug"],
+                    _external=True
+                ),
+                total_tickets=len(organization_tickets),
+                open_tickets=sum(
+                    1 for ticket in organization_tickets
+                    if ticket["status"] == "Open"
+                ),
+                in_progress_tickets=sum(
+                    1 for ticket in organization_tickets
+                    if ticket["status"] == "In Progress"
+                ),
+                resolved_tickets=sum(
+                    1 for ticket in organization_tickets
+                    if ticket["status"] == "Resolved"
+                )
             )
 
     # If the account cannot be found, log the user out
     session.clear()
 
     return redirect(url_for("login"))
+
+# Update a ticket's status
+@app.route("/update-ticket/<int:ticket_id>", methods=["POST"])
+def update_ticket(ticket_id):
+
+    # Check if the user is logged in
+    if "email" not in session:
+        return redirect(url_for("login"))
+
+    # Read all tickets
+    tickets = read_tickets()
+
+    # Find the selected ticket
+    for ticket in tickets:
+
+        if ticket["id"] == ticket_id:
+
+            # Make sure the ticket belongs to this organization
+            if ticket["organization_email"] != session["email"]:
+                return "Unauthorized", 403
+
+            # Get the new status
+            new_status = request.form.get("status", "")
+
+            # Only allow these three statuses
+            if new_status in ["Open", "In Progress", "Resolved"]:
+                ticket["status"] = new_status
+                save_tickets(tickets)
+
+            break
+
+    # Return to the dashboard
+    return redirect(url_for("dashboard"))
+
+
+# Delete a submitted ticket
+@app.route("/delete-ticket/<int:ticket_id>", methods=["POST"])
+def delete_ticket(ticket_id):
+
+    # Check if the user is logged in
+    if "email" not in session:
+        return redirect(url_for("login"))
+
+    # Read all tickets
+    tickets = read_tickets()
+
+    # Find the selected ticket
+    for ticket in tickets:
+
+        if ticket["id"] == ticket_id:
+
+            # Make sure the ticket belongs to this organization
+            if ticket["organization_email"] != session["email"]:
+                return "Unauthorized", 403
+
+            # Remove the ticket
+            tickets.remove(ticket)
+
+            # Save the updated ticket list
+            save_tickets(tickets)
+
+            break
+
+    # Return to the dashboard
+    return redirect(url_for("dashboard"))
+
 
 if __name__ == "__main__":
     app.run(debug=True)

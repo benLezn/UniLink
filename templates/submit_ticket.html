@@ -13,9 +13,25 @@
         <p class="error-message">{{ message }}</p>
     {% endif %}
 
+    
     {% if success %}
         <p class="success-message">{{ success }}</p>
+        <p><strong>Ticket Number:</strong> #{{ ticket_id }}</p>
+
+        <p>You can use the following link to check your question's status:</p>
+
+        <p class="submission-url">
+            <a href="{{ tracking_url }}" id="tracking-link">{{ tracking_url }}</a>
+        </p>
+
+        <button
+            type="button"
+            class="copy-tracking-button"
+            onclick="copyTrackingLink()">
+            Copy Tracking Link
+        </button>
     {% endif %}
+
 
     <form method="POST" class="ticket-form">
 
@@ -158,5 +174,7 @@
     });
 
 </script>
+
+<script src="{{ url_for('static', filename='js/submit_ticket.js') }}"></script>
 
 {% endblock %}
