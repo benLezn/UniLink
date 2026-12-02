@@ -69,6 +69,9 @@ nav a:hover {
     background-color: #c99125;
 }
 
+#register-form {
+    scroll-margin-top: 20px;
+}
 
 form {
     max-width: 450px;
@@ -97,3 +100,52 @@ form button {
     cursor: pointer;
     font-size: 16px;
 }
+
+.hero .error-message {
+    color: #dc2626;
+    font-size: 13px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.error-message {
+    color: red;
+    font-size: 14px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.password-field {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.password-field input {
+    padding-right: 45px;
+    margin-bottom: 0;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 25px;
+    height: 25px;
+
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.toggle-password img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+
