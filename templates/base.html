@@ -20,8 +20,18 @@
 
         <nav>
             <a href="/">Home</a>
-            <a href="/login">Login</a>
-            <a href="/register">Get Started</a>
+
+            {% if session.get("email") %}
+
+                <a href="/dashboard">Dashboard</a>
+                <a href="/logout">Logout</a>
+
+            {% else %}
+
+                <a href="/login">Login</a>
+                <a href="/register">Get Started</a>
+
+            {% endif %}
         </nav>
     </header>
 

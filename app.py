@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, session, url_for
-import json, os
+import json, os, re
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
@@ -9,12 +9,45 @@ app.secret_key = os.environ.get("SECRET_KEY")
 # Location of the users.json file
 USERS_FILE = os.path.join(app.root_path, "data", "users.json")
 
+# Location of the tickets JSON file
+TICKETS_FILE = os.path.join(app.root_path, "data", "tickets.json")
 
 
 # Homepage
 @app.route("/")
 def home():
     return render_template("index.html")
+
+# Validate registration information
+def validate_registration(organization, email, password, confirm_password, users):
+
+    # Check if any fields are empty
+    if not organization or not email or not password or not confirm_password:
+        return "Please fill in all fields."
+
+    # Check if passwords match
+    if password != confirm_password:
+        return "Passwords do not match."
+
+    # Check if the email is already registered
+    for user in users:
+        if user["email"] == email.lower():
+            return "This email is already registered."
+
+    return None
+
+# Add slugs to existing organizations that do not have one
+def update_missing_slugs(users):
+
+    updated = False
+
+    for user in users:
+        if "slug" not in user:
+            user["slug"] = generate_unique_slug(user["organization"], users)
+            updated = True
+
+    if updated:
+        save_users(users)
 
 # Registration page
 @app.route("/register", methods=["GET", "POST"])
@@ -23,40 +56,42 @@ def register():
     if request.method == "POST":
 
         organization = request.form.get("organization", "").strip()
-        email = request.form.get("email", "").strip()
+        email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
         confirm_password = request.form.get("confirm_password", "")
-
-        # Check if any fields are empty
-        if not organization or not email or not password or not confirm_password:
-            return render_template("register.html", message="Please fill in all fields.")
-
-        # Check if passwords match
-        if password != confirm_password:
-            return render_template("register.html", message="Passwords do not match.")
 
         # Read existing users
         users = read_users()
 
-        # Check if the email is already registered
-        for user in users:
-            if user["email"] == email.lower():
-                return render_template("register.html", message="This email is already registered.")
+        # Update existing organizations with missing slugs
+        update_missing_slugs(users)
+
+        # Validate registration information
+        error = validate_registration(
+            organization, email, password, confirm_password, users
+        )
+
+        if error:
+            return render_template("register.html", message=error)
 
         # Create the new user account
         new_user = {
             "organization": organization,
-             "email": email.lower(),
-             "password": generate_password_hash(password)
+            "email": email,
+            "password": generate_password_hash(password),
+            "slug": generate_unique_slug(organization, users)
         }
 
-        # Add the new account to the users list
+       # Save the new account
         users.append(new_user)
-
-        # Save the updated users list
         save_users(users)
 
-        return render_template("register.html", success="Account created successfully!")
+        # Automatically log in the new organization
+        session["email"] = email
+
+        # Redirect to the organization dashboard
+        return redirect(url_for("dashboard"))
+
     return render_template("register.html")
 
 # Read registered users from the JSON file
@@ -77,6 +112,164 @@ def save_users(users):
 
     with open(USERS_FILE, "w") as file:
         json.dump(users, file, indent=4)
+
+# Generate a unique URL slug for an organization
+def generate_unique_slug(organization, users):
+
+    # Convert the organization name into a URL-friendly format
+    base_slug = organization.lower()
+    base_slug = re.sub(r"[^a-z0-9]+", "-", base_slug)
+    base_slug = base_slug.strip("-")
+
+    # Use a default name if the slug is empty
+    if not base_slug:
+        base_slug = "organization"
+
+    # Collect existing organization slugs
+    existing_slugs = []
+
+    for user in users:
+        if "slug" in user:
+            existing_slugs.append(user["slug"])
+
+    # Make sure the new slug is unique
+    slug = base_slug
+    counter = 2
+
+    while slug in existing_slugs:
+        slug = base_slug + "-" + str(counter)
+        counter += 1
+
+    return slug
+
+# Read submitted tickets from the JSON file
+def read_tickets():
+
+    # Create the file if it does not exist
+    if not os.path.exists(TICKETS_FILE):
+        with open(TICKETS_FILE, "w") as file:
+            json.dump([], file)
+
+    with open(TICKETS_FILE, "r") as file:
+        tickets = json.load(file)
+
+    return tickets
+
+# Save submitted tickets to the JSON file
+def save_tickets(tickets):
+
+    with open(TICKETS_FILE, "w") as file:
+        json.dump(tickets, file, indent=4)
+
+# Submit a student question
+@app.route("/submit/<organization_slug>", methods=["GET", "POST"])
+def submit_ticket(organization_slug):
+
+    # Read registered organizations
+    users = read_users()
+
+    # Find the organization using its URL slug
+    selected_organization = None
+
+    for user in users:
+        if user.get("slug") == organization_slug:
+            selected_organization = user
+            break
+
+    # Check if the organization exists
+    if selected_organization is None:
+        return render_template("404.html"), 404
+
+    if request.method == "POST":
+
+        subject = request.form.get("subject", "").strip()
+        other_subject = request.form.get("other_subject", "").strip()
+        message = request.form.get("message", "").strip()
+
+        # Get the preferred response method and contact information
+        contact_method = request.form.get("contact_method", "").strip()
+        contact_email = request.form.get("contact_email", "").strip()
+        contact_phone = request.form.get("contact_phone", "").strip()
+
+        # Use the manually entered subject if Other was selected
+        if subject == "Other":
+            subject = other_subject
+
+        # Check if any required fields are empty
+        if not subject or not message or not contact_method:
+            return render_template(
+                "submit_ticket.html",
+                organization=selected_organization,
+                message="Please fill in all required fields."
+            )
+
+        # Validate the email address
+        if contact_method == "email":
+
+            if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", contact_email):
+                return render_template(
+                    "submit_ticket.html",
+                    organization=selected_organization,
+                    message="Please enter a valid email address."
+                )
+
+            contact = contact_email
+
+        # Validate the phone number
+        elif contact_method == "sms":
+
+            # Keep only the digits for checking the phone number length
+            digits = re.sub(r"\D", "", contact_phone)
+
+            # Check the phone number format and length
+            if (not re.fullmatch(r"\+?[0-9\s().-]+", contact_phone)
+                or len(digits) not in (10, 11)
+                or (len(digits) == 11 and not digits.startswith("1"))):
+
+                return render_template(
+                    "submit_ticket.html",
+                    organization=selected_organization,
+                    message="Please enter a valid phone number."
+                )
+
+            contact = contact_phone
+
+        else:
+            return render_template(
+                "submit_ticket.html",
+                organization=selected_organization,
+                message="Please select a valid response method."
+            )
+
+        # Read existing tickets
+        tickets = read_tickets()
+
+        # Create the new ticket
+        new_ticket = {
+            "id": len(tickets) + 1,
+            "organization_email": selected_organization["email"],
+            "organization": selected_organization["organization"],
+            "subject": subject,
+            "message": message,
+            "status": "Open",
+            "contact_method": contact_method,
+            "contact": contact,
+        }
+
+        # Add and save the ticket
+        tickets.append(new_ticket)
+        save_tickets(tickets)
+
+        return render_template(
+            "submit_ticket.html",
+            organization=selected_organization,
+            success="Your question was submitted successfully!"
+        )
+
+    return render_template(
+        "submit_ticket.html",
+        organization=selected_organization
+    )
 
 # Login page
 @app.route("/login", methods=["GET", "POST"])
@@ -111,6 +304,16 @@ def login():
 
     return render_template("login.html")
 
+# Logout
+@app.route("/logout")
+def logout():
+
+    # Clear the user's session
+    session.clear()
+
+    # Redirect to the homepage
+    return redirect(url_for("home"))
+
 # Organization dashboard
 @app.route("/dashboard")
 def dashboard():
@@ -126,7 +329,21 @@ def dashboard():
 
         if user["email"] == session["email"]:
 
-            return render_template("dashboard.html", organization=user["organization"])
+            # Read all submitted tickets
+            tickets = read_tickets()
+
+            # Keep only tickets belonging to this organization
+            organization_tickets = []
+
+            for ticket in tickets:
+                if ticket["organization_email"] == user["email"]:
+                    organization_tickets.append(ticket)
+
+            return render_template(
+                "dashboard.html",
+                organization=user["organization"],
+                tickets=organization_tickets
+            )
 
     # If the account cannot be found, log the user out
     session.clear()

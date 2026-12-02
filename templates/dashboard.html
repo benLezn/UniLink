@@ -1,0 +1,27 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard - UniLink{% endblock %}
+
+{% block content %}
+<section class="hero">
+
+    <h1>Welcome, {{ organization }}!</h1>
+    <p>Here you can view and manage questions submitted to your organization.</p>
+
+    <h2>Submitted Questions</h2>
+
+    {% if tickets %}
+        {% for ticket in tickets %}
+            <div class="ticket-card">
+                <h3>{{ ticket.subject }}</h3>
+                <p>{{ ticket.message }}</p>
+                <p><strong>Status:</strong> {{ ticket.status }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You don't have any submitted questions yet.</p>
+    {% endif %}
+
+</section>
+{% endblock %}

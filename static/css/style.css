@@ -169,3 +169,67 @@ form button {
 [hidden] {
     display: none !important;
 }
+
+
+/* Student ticket submission form */
+
+.ticket-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 650px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.ticket-form input,
+.ticket-form select,
+.ticket-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.ticket-form textarea {
+    min-height: 220px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.ticket-submit-button {
+    background-color: #182640;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.ticket-submit-button:hover {
+    background-color: #101b30;
+}
+
+/* Preferred response method */
+.response-method-options {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 10px;
+}
+
+.response-method-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.response-method-options input {
+    width: auto;
+    margin: 0;
+}

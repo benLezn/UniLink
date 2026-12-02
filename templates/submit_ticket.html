@@ -1,0 +1,162 @@
+
+{% extends "base.html" %}
+
+{% block title %}Submit a Question - UniLink{% endblock %}
+
+{% block content %}
+<section class="hero">
+
+    <h1>Contact {{ organization.organization }}</h1>
+    <p>Have a question? Submit it below and the organization will get back to you.</p>
+
+    {% if message %}
+        <p class="error-message">{{ message }}</p>
+    {% endif %}
+
+    {% if success %}
+        <p class="success-message">{{ success }}</p>
+    {% endif %}
+
+    <form method="POST" class="ticket-form">
+
+        <label for="subject">Subject</label>
+
+        <select id="subject" name="subject" required>
+            <option value="" disabled selected>Select a subject</option>
+            <option value="General Inquiry">General Inquiry</option>
+            <option value="Membership">Membership</option>
+            <option value="Events">Events</option>
+            <option value="Technical Support">Technical Support</option>
+            <option value="Volunteering">Volunteering</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <div id="other-subject-container" hidden>
+            <label for="other-subject">Enter Your Subject</label>
+            <input
+                type="text"
+                id="other-subject"
+                name="other_subject"
+                placeholder="Enter your subject"
+                disabled
+            >
+        </div>
+
+        <label for="message">Your Question</label>
+
+        <textarea
+            id="message"
+            name="message"
+            rows="10"
+            placeholder="Write your question here..."
+            required
+        ></textarea>
+
+        <fieldset class="response-method-fieldset">
+
+            <legend>Preferred Response Method</legend>
+
+            <div class="response-method-options">
+                <label>
+                    <input type="radio" name="contact_method" value="email" required>
+                    Email
+                </label>
+
+                <label>
+                    <input type="radio" name="contact_method" value="sms">
+                    SMS
+                </label>
+            </div>
+
+        </fieldset>
+
+        <div id="email-container" hidden>
+            <label for="contact-email">Email Address</label>
+            <input
+                type="email"
+                id="contact-email"
+                name="contact_email"
+                placeholder="example@email.com"
+                disabled
+            >
+        </div>
+
+        <div id="phone-container" hidden>
+            <label for="contact-phone">Phone Number</label>
+            <input
+                type="tel"
+                id="contact-phone"
+                name="contact_phone"
+                placeholder="Enter your phone number"
+                disabled
+            >
+        </div>
+
+        <button type="submit" class="ticket-submit-button">
+            Submit Question
+        </button>
+
+    </form>
+
+</section>
+
+<script>
+    const subjectDropdown = document.getElementById("subject");
+    const otherSubjectContainer = document.getElementById("other-subject-container");
+    const otherSubjectInput = document.getElementById("other-subject");
+    const responseOptions = document.querySelectorAll('input[name="contact_method"]');
+    const emailContainer = document.getElementById("email-container");
+    const phoneContainer = document.getElementById("phone-container");
+    const emailInput = document.getElementById("contact-email");
+    const phoneInput = document.getElementById("contact-phone");
+
+    subjectDropdown.addEventListener("change", function () {
+
+        if (subjectDropdown.value === "Other") {
+            otherSubjectContainer.hidden = false;
+            otherSubjectInput.disabled = false;
+            otherSubjectInput.required = true;
+        } else {
+            otherSubjectContainer.hidden = true;
+            otherSubjectInput.disabled = true;
+            otherSubjectInput.required = false;
+            otherSubjectInput.value = "";
+        }
+
+    });
+
+    // Show the appropriate contact field
+    responseOptions.forEach(function(option) {
+
+        option.addEventListener("change", function() {
+
+            if (option.value === "email") {
+                emailContainer.hidden = false;
+                phoneContainer.hidden = true;
+
+                emailInput.disabled = false;
+                emailInput.required = true;
+
+                phoneInput.disabled = true;
+                phoneInput.required = false;
+                phoneInput.value = "";
+
+            } else {
+                phoneContainer.hidden = false;
+                emailContainer.hidden = true;
+
+                phoneInput.disabled = false;
+                phoneInput.required = true;
+
+                emailInput.disabled = true;
+                emailInput.required = false;
+                emailInput.value = "";
+            }
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}
