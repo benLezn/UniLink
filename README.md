@@ -40,7 +40,7 @@ Students are able to submit questions without needing to create an account and r
 ### Prerequisites
 - Python 3 installed.
 - A terminal such as PowerShell
-- Git installed (Optional)
+- Git installed (Optional, only needed if cloning the repository)
 
 
 ### 1. Clone the repository
