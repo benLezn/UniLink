@@ -30,14 +30,25 @@ header h2 {
     text-decoration: none;
 }
 
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 25px;
+    margin-left: 0;
+    white-space: nowrap;
 }
 
 nav a:hover {
     color: #e3aa35;
+}
+
+nav a:visited {
+    color:white;
 }
 
 .hero {
