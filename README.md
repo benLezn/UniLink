@@ -8,7 +8,6 @@
 ## Project Overview
 UniLink is a web-based helpdesk designed for student organizations. It allows organizations to receive, organize, and manage tickets submitted by students through their own unique submission URL.
 
-
 Students are able to submit questions without needing to create an account and receive their own tracking link to track on their ticket. Organizations can create accounts and log in to manage tickets through their own private dashboard.
 
 
