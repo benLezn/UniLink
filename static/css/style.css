@@ -105,17 +105,10 @@ form button {
     font-size: 16px;
 }
 
-.hero .error-message {
-    color: #dc2626;
-    font-size: 14px;
-    margin-bottom: 12px;
-    text-align: center;
-}
-
 .error-message {
     color: red;
     font-size: 14px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     text-align: center;
 }
 
@@ -226,6 +219,7 @@ form button {
     width: auto;
     margin: 0;
 }
+
 .response-method-fieldset {
     border: none;
     padding: 0;
@@ -446,7 +440,7 @@ form button {
     font-weight: bold;
     cursor: pointer;
     transition: background-color 0.2s;
-    width: auto
+    width: auto;
 }
 
 .ticket-details button[type="submit"]:not(.delete-ticket-button):hover {

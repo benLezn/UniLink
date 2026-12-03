@@ -31,7 +31,9 @@ passwordButtons.forEach(function(button) {
 // Check the registration form before submitting
 const registerForm = document.getElementById("register-form");
 
-registerForm.addEventListener("submit", function(event) {
+if (registerForm) {
+
+    registerForm.addEventListener("submit", function(event) {
 
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirm_password").value;
@@ -53,3 +55,4 @@ registerForm.addEventListener("submit", function(event) {
     }
 
 });
+}

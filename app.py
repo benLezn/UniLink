@@ -5,7 +5,12 @@ from datetime import datetime
 
 app = Flask(__name__)
 
+# Get the secret key from the environment variables
 app.secret_key = os.environ.get("SECRET_KEY")
+
+# Make sure a secret key is configured
+if not app.secret_key:
+    raise RuntimeError("SECRET_KEY environment variable is not set.")
 
 # Location of the users.json file
 USERS_FILE = os.path.join(app.root_path, "data", "users.json")
@@ -32,7 +37,7 @@ def validate_registration(organization, email, password, confirm_password, users
 
     # Check if the email is already registered
     for user in users:
-        if user["email"] == email.lower():
+        if user["email"].lower() == email.lower():
             return "This email is already registered."
 
     return None
@@ -43,7 +48,7 @@ def update_missing_slugs(users):
     updated = False
 
     for user in users:
-        if "slug" not in user:
+        if not user.get("slug"):
             user["slug"] = generate_unique_slug(user["organization"], users)
             updated = True
 
@@ -83,11 +88,12 @@ def register():
             "slug": generate_unique_slug(organization, users)
         }
 
-       # Save the new account
+        # Save the new account
         users.append(new_user)
         save_users(users)
 
         # Automatically log in the new organization
+        session.clear()
         session["email"] = email
 
         # Redirect to the organization dashboard
@@ -99,6 +105,7 @@ def register():
 def read_users():
 
     # Create the file if it does not exist
+    os.makedirs(os.path.dirname(USERS_FILE), exist_ok=True)
     if not os.path.exists(USERS_FILE):
         with open(USERS_FILE, "w") as file:
             json.dump([], file)
@@ -130,7 +137,7 @@ def generate_unique_slug(organization, users):
     existing_slugs = []
 
     for user in users:
-        if "slug" in user:
+        if user.get("slug"):
             existing_slugs.append(user["slug"])
 
     # Make sure the new slug is unique
@@ -147,6 +154,7 @@ def generate_unique_slug(organization, users):
 def read_tickets():
 
     # Create the file if it does not exist
+    os.makedirs(os.path.dirname(TICKETS_FILE), exist_ok=True)
     if not os.path.exists(TICKETS_FILE):
         with open(TICKETS_FILE, "w") as file:
             json.dump([], file)
@@ -207,7 +215,7 @@ def submit_ticket(organization_slug):
         # Validate the email address
         if contact_method == "email":
 
-            if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", contact_email):
+            if not re.fullmatch(r"[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+", contact_email):
                 return render_template(
                     "submit_ticket.html",
                     organization=selected_organization,
@@ -261,7 +269,6 @@ def submit_ticket(organization_slug):
             "contact_method": contact_method,
             "contact": contact,
         }
-
 
         # Add and save the ticket
         tickets.append(new_ticket)
@@ -328,6 +335,7 @@ def login():
                 if check_password_hash(user["password"], password):
 
                     # Store the user's email in the session
+                    session.clear()
                     session["email"] = email
 
                     return redirect(url_for("dashboard"))
@@ -467,4 +475,4 @@ def delete_ticket(ticket_id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()

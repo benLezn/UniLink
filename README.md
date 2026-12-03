@@ -130,5 +130,3 @@ The application is deployed at:
 - Organization dashboard customization
 - QR code generation for submission links
 - Additional dashboard analytics
-
-why is git required? How can I put this website online?

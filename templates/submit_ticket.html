@@ -116,65 +116,6 @@
 
 </section>
 
-<script>
-    const subjectDropdown = document.getElementById("subject");
-    const otherSubjectContainer = document.getElementById("other-subject-container");
-    const otherSubjectInput = document.getElementById("other-subject");
-    const responseOptions = document.querySelectorAll('input[name="contact_method"]');
-    const emailContainer = document.getElementById("email-container");
-    const phoneContainer = document.getElementById("phone-container");
-    const emailInput = document.getElementById("contact-email");
-    const phoneInput = document.getElementById("contact-phone");
-
-    subjectDropdown.addEventListener("change", function () {
-
-        if (subjectDropdown.value === "Other") {
-            otherSubjectContainer.hidden = false;
-            otherSubjectInput.disabled = false;
-            otherSubjectInput.required = true;
-        } else {
-            otherSubjectContainer.hidden = true;
-            otherSubjectInput.disabled = true;
-            otherSubjectInput.required = false;
-            otherSubjectInput.value = "";
-        }
-
-    });
-
-    // Show the appropriate contact field
-    responseOptions.forEach(function(option) {
-
-        option.addEventListener("change", function() {
-
-            if (option.value === "email") {
-                emailContainer.hidden = false;
-                phoneContainer.hidden = true;
-
-                emailInput.disabled = false;
-                emailInput.required = true;
-
-                phoneInput.disabled = true;
-                phoneInput.required = false;
-                phoneInput.value = "";
-
-            } else {
-                phoneContainer.hidden = false;
-                emailContainer.hidden = true;
-
-                phoneInput.disabled = false;
-                phoneInput.required = true;
-
-                emailInput.disabled = true;
-                emailInput.required = false;
-                emailInput.value = "";
-            }
-
-        });
-
-    });
-
-</script>
-
 <script src="{{ url_for('static', filename='js/submit_ticket.js') }}"></script>
 
 {% endblock %}

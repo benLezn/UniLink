@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,22 +13,22 @@
 <body>
 
     <header>
-        <a href="/" class="logo">
+        <a href="{{url_for('home')}}" class="logo">
             <h2>UniLink</h2>
         </a>
 
         <nav>
-            <a href="/">Home</a>
+            <a href="{{url_for('home') }}">Home</a>
 
             {% if session.get("email") %}
 
-                <a href="/dashboard">Dashboard</a>
-                <a href="/logout">Logout</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{url_for('logout')}}">Logout</a>
 
             {% else %}
 
-                <a href="/login">Login</a>
-                <a href="/register">Get Started</a>
+                <a href="{{url_for('login')}}">Login</a>
+                <a href="{{url_for('register')}}">Get Started</a>
 
             {% endif %}
         </nav>
