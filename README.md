@@ -113,9 +113,6 @@ The repository includes example data files:
 
 The application uses local `data/users.json` and `data/tickets.json` files for actual data. These files are excluded from Git to prevent personal information and test data from being committed.
 
-## Live Application
-The application is deployed at: 
-[TBD]
 
 ## Security
 - Passwords are hashed 
